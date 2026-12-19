@@ -27,13 +27,15 @@ Ho ten: Nguyen Nhan Duc  MSSV: 77482403177
 | Hold worst slack (ns) | 0.1033 (tai goc `min_ff_n40C_1v95`) |
 | So vi pham setup / hold | 0 / 0 |
 
-Thu chu ky ngan (CLOCK_PERIOD = .... ns):
+Thu chu ky ngan (CLOCK_PERIOD = 3 ns):
 
 | Chi so | Gia tri |
 |---|---|
-| Setup worst slack (ns) | |
-| So vi pham setup | |
-| Goc PVT xau nhat (setup) | |
+| Setup worst slack (ns) | -2.7164 |
+| So vi pham setup | 256 (tong cac goc PVT; 84 vi pham tai goc xau nhat, 173 duong reg-to-reg) |
+| Goc PVT xau nhat (setup) | `max_ss_100C_1v60` |
+
+- Nhan xet so sanh voi 20 ns: So cell tang tu 735 len 840 va dien tich cell tang tu 5793.06 um^2 len 7100.56 um^2 (them `setup_buffer` = 27, `timing_repair_buffer` tang tu 120 len 222) do cong cu thay cell lon hon va chen them buffer de co dat timing (doi dien tich lay toc do), nhung duong dai nhat van khong kip chu ky 3 ns (`Checker.SetupViolations`).
 
 - Tan so toi da uoc luong (MHz): ~148.88 MHz (chu ky nho nhat uoc luong = 20 - 13.2830 = 6.717 ns; 1000 / 6.717 ≈ 148.88 MHz)
 

@@ -39,12 +39,12 @@ Thu chu ky ngan (CLOCK_PERIOD = .... ns):
 
 ## Buoc 5 - Layout
 
-- Kich thuoc die (um x um):
-- Mo ta ngan: cell dat o dau, duong nguon, cay clock:
+- Kich thuoc die (um x um): 113.935 um x 124.655 um (`DIEAREA ( 0 0 ) ( 113935 124655 )`), dien tich = 14202.57 um^2 (khop voi `die__area = 14202.6` trong `metrics.csv`).
+- Mo ta ngan: cell dat o dau, duong nguon, cay clock: 72 chan I/O (`clk`, `rst`, `a`, `b`, `p`, ...) nam doc 4 bien die tren `met2`/`met3`/`met4`; 37 hang cell chuan (`ROW_0`..`ROW_36`) xep ngang dan xen chieu `N`/`FS` chua 87 flip-flop, logic to hop, 136 tap cell, decap va 712 fill cell; luoi nguon `VPWR`/`VGND` chay ngang theo tung hang cell tren `met1` va cac dai nguon chinh tren `met4`/`met3`; cay clock dung 9 `clock_buffer` va 7 `clock_inverter` phan nhanh toi 87 flip-flop; day tin hieu di chu yeu ngang tren `met1` (1551 doan ngang / 652 doc) va `met3`, doc tren `met2` (1111 doan doc / 93 ngang) va `met4`.
 
 ## Buoc 6 - DRC va LVS
 
-- So loi DRC Magic:
-- So loi DRC KLayout:
-- Dong ket luan cua Netgen LVS:
-- So vi pham antenna:
+- So loi DRC Magic: 0 (`magic__drc_error__count: 0`, router `route__drc_errors: 0`)
+- So loi DRC KLayout: 0 (`klayout__drc_error__count: 0`)
+- Dong ket luan cua Netgen LVS: `Circuits match uniquely.` (607 devices, 637 nets khop hoan toan giua layout va netlist)
+- So vi pham antenna: 0 (`antenna__violating__nets: 0`, `antenna__violating__pins: 0`, `route__antenna_violation__count: 0`)
